@@ -463,13 +463,13 @@
               </div>
             </div>
             <div class="p-6 sm:p-8 flex flex-col gap-4">
-              <span class="self-start px-2 py-0.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-xs font-mono text-blue-400 font-medium">Go / Systems &amp; Networking</span>
+              <span class="self-start px-2 py-0.5 rounded-full bg-blue-500/10 border border-blue-500/20 text-xs font-mono text-blue-400 font-medium">Go / Security &amp; Networking</span>
               <h3 class="text-2xl font-semibold tracking-tight text-zinc-100">Net-Pulse</h3>
-              <p class="text-sm sm:text-[15px] text-zinc-300 leading-relaxed">A 20k-line Go + React monitoring tool shipped as one binary. It samples 6 system metrics every 2 seconds, probes up to 25 targets with DNS, TCP, verified TLS, and HTTP checks, and tells you whether a problem is your PC or the network.</p>
+              <p class="text-sm sm:text-[15px] text-zinc-300 leading-relaxed">Net-Pulse: system health, network diagnostics and security analysis in one Go binary. It identifies the software behind open ports, checks the versions against 20K+ CVEs from NIST NVD and CISA's list of 1.8K exploited vulnerabilities, and reports findings by how strong the evidence is. Scans can be compared over time, exported as reports, and explained by an AI assistant that's prevented from overclaiming. Go, React, TypeScript, SQLite, 318 tests, CI on Windows and Linux, live demo on Render.</p>
             <ul class="space-y-2 text-sm text-zinc-400 leading-relaxed">
-              <li class="flex gap-2.5"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-blue-500/70 shrink-0" aria-hidden="true"></span><span>16-rule alert engine across 3 severity levels, using sustain periods, hysteresis, and cooldowns.</span></li>
-              <li class="flex gap-2.5"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-blue-500/70 shrink-0" aria-hidden="true"></span><span>Per-target uptime %, certificate-expiry warnings at 21 and 7 days, and 7 days of history in SQLite.</span></li>
-              <li class="flex gap-2.5"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-blue-500/70 shrink-0" aria-hidden="true"></span><span>267 automated tests with race detection on Windows + Linux CI; releases auto-build for 3 platforms.</span></li>
+              <li class="flex gap-2.5"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-blue-500/70 shrink-0" aria-hidden="true"></span><span>Built a vulnerability-correlation engine in Go that fingerprints services across 6 protocols and matches versions against 20K+ NVD CVEs and 1.8K CISA KEV entries. The data syncs locally in about 60 s, and results are sorted into 4 evidence tiers, so findings never overclaim "vulnerable".</span></li>
+              <li class="flex gap-2.5"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-blue-500/70 shrink-0" aria-hidden="true"></span><span>Shipped a single-binary Go/React monitoring and security platform (12.5K lines of Go, 5.2K of TypeScript) with scan history and diffing, HTML/PDF reports and a grounded AI assistant. It runs at 0.18% CPU / 69 MB, with 318 tests in Windows and Linux CI.</span></li>
+              <li class="flex gap-2.5"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-blue-500/70 shrink-0" aria-hidden="true"></span><span>Engineered an NVD sync that stays within its rate limit (5 requests per 30 s, pages of 2K records, 120-day windows) with retry back-off and a 24 h cache. Added SSRF and DNS-rebinding guards, and deployed a public read-only demo with per-visitor data isolation.</span></li>
             </ul>
               <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-zinc-400 pt-1">
               <span class="px-2 py-0.5 rounded bg-zinc-800 border border-zinc-700/50">Go</span>
@@ -530,9 +530,9 @@
               <h3 class="text-2xl font-semibold tracking-tight text-zinc-100">CloudSentry</h3>
               <p class="text-sm sm:text-[15px] text-zinc-300 leading-relaxed">A read-only AWS security scanner. 12 deterministic checks across IAM, S3, EC2, CloudTrail, and root account settings decide every finding; Amazon Bedrock only explains them in plain English.</p>
             <ul class="space-y-2 text-sm text-zinc-400 leading-relaxed">
-              <li class="flex gap-2.5"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-blue-500/70 shrink-0" aria-hidden="true"></span><span>Fixed severity rules the AI can't change, with safe fallbacks when Bedrock is unavailable.</span></li>
-              <li class="flex gap-2.5"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-blue-500/70 shrink-0" aria-hidden="true"></span><span>$0 serverless deployment (CloudFront, Lambda, private S3) as a CloudFormation template with least-privilege IAM.</span></li>
-              <li class="flex gap-2.5"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-blue-500/70 shrink-0" aria-hidden="true"></span><span>140+ tests (pytest, Vitest) and a GitHub Actions pipeline that tests, builds, and lints on every push.</span></li>
+              <li class="flex gap-2.5"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-blue-500/70 shrink-0" aria-hidden="true"></span><span>Engineered a read-only AWS security scanner running 12 deterministic checks across 5 areas (IAM, S3, EC2, CloudTrail, root account) using a least-privilege policy of only 17 read-only API actions.</span></li>
+              <li class="flex gap-2.5"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-blue-500/70 shrink-0" aria-hidden="true"></span><span>Prioritized findings by real exposure with a 0–100 contextual risk engine of 12 evidence-based rules (network exposure, IAM attachment, admin privilege, data classification), deprioritizing 3 of 8 HIGH/CRITICAL findings in a seeded test account that nothing was exposed to.</span></li>
+              <li class="flex gap-2.5"><span class="mt-2 w-1.5 h-1.5 rounded-full bg-blue-500/70 shrink-0" aria-hidden="true"></span><span>Wrote 218 automated tests (pytest, Vitest) run by a 3-job GitHub Actions pipeline on every push, and added scan history with change detection, PDF reports and optional Amazon Bedrock explanations.</span></li>
             </ul>
               <div class="flex flex-wrap gap-1.5 font-mono text-[11px] text-zinc-400 pt-1">
               <span class="px-2 py-0.5 rounded bg-zinc-800 border border-zinc-700/50">Python</span>
